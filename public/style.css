@@ -1,0 +1,144 @@
+/* --- Global Styles & Gemini Theme --- */
+body {
+  background-color: #131314; /* Gemini's dark background */
+  color: #e3e3e3; /* Light grey text color */
+  font-family: 'Google Sans', 'Roboto', sans-serif;
+  margin: 0;
+  display: flex;
+  /* Center the container vertically and horizontally */
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* --- Main Chat Layout (changed to target the class from your HTML) --- */
+.container {
+  display: flex;
+  flex-direction: column;
+  /* Set a height and max-height for a contained, scrollable box */
+  height: 90vh;
+  max-height: 800px;
+  max-width: 800px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #333539;
+  border-radius: 12px;
+  overflow: hidden; /* Ensures content respects the border-radius */
+}
+
+/* Style for the main title */
+.container h1 {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 500;
+  margin: 20px 0 10px 0;
+  padding: 0;
+}
+
+/* --- Message Display Area --- */
+#chat-box {
+  flex-grow: 1;
+  background-color: #1e1f20; /* A slightly lighter gray background */
+  overflow-y: auto;
+  padding: 24px;
+  margin: 0 10px; /* Add horizontal margin to make it smaller than the container */
+  border-radius: 8px; /* Give it rounded corners to look like a separate box */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #444 #131314;
+}
+
+/* --- Individual Message Bubbles --- */
+.message {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  line-height: 1.5;
+  word-wrap: break-word;
+  /* This ensures newlines from the AI are respected */
+  white-space: pre-wrap; 
+}
+
+.user {
+  background-color: #333539;
+  color: #e3e3e3;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.bot {
+  background-color: #232529;
+  color: #e3e3e3;
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+/* --- Chat Input Form --- */
+#chat-form {
+  display: flex;
+  align-items: center;
+  padding: 10px 24px 24px 24px;
+  gap: 10px;
+}
+
+#user-input {
+  flex-grow: 1;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 28px;
+  background-color: #333539;
+  color: #e3e3e3;
+  font-size: 16px;
+  outline: none;
+  transition: background-color 0.2s;
+}
+
+#user-input:focus {
+  background-color: #45474a;
+}
+
+#user-input::placeholder {
+  color: #999;
+}
+
+#chat-form button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #333539;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#chat-form button:hover {
+  background-color: #45474a;
+}
+
+#chat-form button svg {
+  fill: #e3e3e3;
+}
+
+/* --- Scrollbar for Webkit browsers (Chrome, Safari) --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #131314;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #444;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #555;
+}
